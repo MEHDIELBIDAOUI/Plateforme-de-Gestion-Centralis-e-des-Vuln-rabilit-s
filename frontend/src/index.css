@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-soc-dark text-soc-text font-sans antialiased selection:bg-cyber-cyan/30 selection:text-cyber-cyan;
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar SOC Dark Style */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-soc-dark;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-soc-border rounded-full hover:bg-cyber-cyan/50 transition-colors;
+  }
+}
+
+@layer components {
+  .btn-cyber {
+    @apply px-4 py-2 rounded-lg font-medium text-sm transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center gap-2 relative overflow-hidden focus:outline-none focus:ring-2 focus:ring-cyber-cyan/50;
+  }
+  
+  .btn-cyan {
+    @apply bg-cyber-cyan/10 border border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-soc-dark shadow-glow-cyan;
+  }
+
+  .btn-red {
+    @apply bg-cyber-red/10 border border-cyber-red text-cyber-red hover:bg-cyber-red hover:text-white shadow-glow-red;
+  }
+
+  .btn-secondary {
+    @apply bg-soc-surface border border-soc-border text-soc-text hover:bg-soc-hover hover:border-slate-500;
+  }
+
+  .card-soc {
+    @apply bg-soc-card border border-soc-border rounded-xl p-5 backdrop-blur-md transition-all duration-300 hover:border-cyber-cyan/30 shadow-xl;
+  }
+
+  .badge {
+    @apply px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5 w-max;
+  }
+
+  .badge-critical {
+    @apply bg-red-500/20 text-cyber-red border border-cyber-red/40 shadow-glow-red animate-pulse;
+  }
+  .badge-high {
+    @apply bg-orange-500/20 text-cyber-orange border border-cyber-orange/40;
+  }
+  .badge-medium {
+    @apply bg-yellow-500/20 text-cyber-yellow border border-cyber-yellow/40;
+  }
+  .badge-low {
+    @apply bg-green-500/20 text-cyber-green border border-cyber-green/40;
+  }
+  .badge-info {
+    @apply bg-cyan-500/20 text-cyber-cyan border border-cyber-cyan/40;
+  }
+
+  /* Statuts */
+  .badge-status {
+    @apply px-2.5 py-1 rounded-md text-xs font-medium border;
+  }
+  .status-nouveau {
+    @apply bg-purple-500/20 text-purple-300 border-purple-500/40;
+  }
+  .status-assigne {
+    @apply bg-blue-500/20 text-blue-300 border-blue-500/40;
+  }
+  .status-encours {
+    @apply bg-amber-500/20 text-amber-300 border-amber-500/40 animate-pulse;
+  }
+  .status-corrige {
+    @apply bg-emerald-500/20 text-emerald-400 border-emerald-500/40 shadow-glow-green;
+  }
+  .status-ferme {
+    @apply bg-slate-700/50 text-slate-300 border-slate-600;
+  }
+  .status-ignore {
+    @apply bg-zinc-800 text-zinc-500 border-zinc-700 line-through;
+  }
+
+  .input-soc {
+    @apply w-full bg-soc-dark border border-soc-border rounded-lg px-3.5 py-2 text-sm text-soc-text placeholder-soc-muted focus:outline-none focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan transition-all;
+  }
+}
