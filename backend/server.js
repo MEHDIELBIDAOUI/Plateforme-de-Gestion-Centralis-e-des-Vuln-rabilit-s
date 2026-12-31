@@ -18,7 +18,7 @@ if (process.env.NODE_ENV !== 'production') {
 }
 
 // Connexion à la Base de Données MongoDB (avec fallback In-Memory auto-actif)
-connectDB();
+app.use(async (req, res, next) => { try { await connectDB(); next(); } catch (error) { console.error('Erreur connexion MongoDB:', error.name); res.status(503).json({ success: false, message: 'Base de données indisponible.' }); } });
 
 // Définition des routes de l'API RESTful (10 modules)
 app.use('/api/auth', require('./src/routes/authRoutes'));
@@ -58,8 +58,8 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 5000;
 
-const server = app.listen(PORT, () => {
+if (!process.env.VERCEL) { app.listen(PORT, () => {
   console.log(`🚀 Serveur API SOC démarré et fonctionnel sur le port ${PORT} !`);
 });
 
-module.exports = server;
+} module.exports = app;
