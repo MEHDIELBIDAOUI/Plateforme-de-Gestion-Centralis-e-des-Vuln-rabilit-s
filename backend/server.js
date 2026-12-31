@@ -21,7 +21,7 @@ if (process.env.NODE_ENV !== 'production') {
 app.use(async (req, res, next) => { try { await connectDB(); next(); } catch (error) { console.error('Erreur connexion MongoDB:', error.name); res.status(503).json({ success: false, message: 'Base de données indisponible.' }); } });
 
 // Définition des routes de l'API RESTful (10 modules)
-app.use('/api/auth', require('./src/routes/authRoutes'));
+app.post('/api/admin/seed-demo', async (req, res) => { if (!process.env.SEED_TOKEN || req.headers['x-seed-token'] !== process.env.SEED_TOKEN) { return res.status(403).json({ success: false, message: 'Accès refusé.' }); } try { const { seedDemoData } = require('./src/seed/demoSeed'); const result = await seedDemoData(); return res.json({ success: true, ...result }); } catch (error) { console.error('Erreur seed démo:', error.name); return res.status(500).json({ success: false, message: 'Échec du seed.' }); } }); app.use('/api/auth', require('./src/routes/authRoutes'));
 app.use('/api/users', require('./src/routes/userRoutes'));
 app.use('/api/assets', require('./src/routes/assetRoutes'));
 app.use('/api/vulnerabilities', require('./src/routes/vulnerabilityRoutes'));
