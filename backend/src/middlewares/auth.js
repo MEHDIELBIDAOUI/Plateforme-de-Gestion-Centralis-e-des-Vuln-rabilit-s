@@ -8,7 +8,7 @@ const protect = async (req, res, next) => {
   if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
     try {
       token = req.headers.authorization.split(' ')[1];
-      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'super_secret_soc_jwt_key_2026_antigravity_platform');
+      if (!process.env.JWT_SECRET) return res.status(500).json({ message: 'Configuration serveur incomplète.' }); const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
       req.user = await User.findById(decoded.id).select('-motDePasse');
       if (!req.user) {
