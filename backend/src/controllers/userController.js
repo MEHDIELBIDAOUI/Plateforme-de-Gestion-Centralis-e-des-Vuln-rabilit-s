@@ -85,7 +85,7 @@ const createUser = async (req, res) => {
 // @access  Private/Admin
 const updateUser = async (req, res) => {
   try {
-    const { nom, prenom, email, telephone, departement, role } = req.body;
+    const { nom, prenom, email, motDePasse, telephone, departement, role } = req.body;
     const user = await User.findById(req.params.id);
 
     if (!user) return res.status(404).json({ message: 'Utilisateur non trouvé' });
@@ -97,7 +97,7 @@ const updateUser = async (req, res) => {
     user.email = email || user.email;
     if (telephone !== undefined) user.telephone = telephone;
     user.departement = departement || user.departement;
-    if (role) user.role = role;
+    if (role) user.role = role;    if (motDePasse) {      if (motDePasse.length < 8) return res.status(400).json({ message: 'Le mot de passe doit comporter au moins 8 caractères.' });      user.motDePasse = motDePasse;    }
 
     await user.save();
 
