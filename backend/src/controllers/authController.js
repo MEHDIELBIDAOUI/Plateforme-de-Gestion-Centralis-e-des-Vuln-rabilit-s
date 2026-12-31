@@ -4,8 +4,8 @@ const User = require('../models/User');
 const { logAudit } = require('../middlewares/logger');
 
 // Génération de jeton JWT
-const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET || 'super_secret_soc_jwt_key_2026_antigravity_platform', {
+const generateToken = (id) => {  const secret = process.env.JWT_SECRET;  if (!secret) throw new Error('JWT_SECRET manquant');
+  return jwt.sign({ id }, secret, {
     expiresIn: '7d',
   });
 };
