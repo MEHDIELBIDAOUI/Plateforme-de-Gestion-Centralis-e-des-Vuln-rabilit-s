@@ -11,13 +11,13 @@ const daysAgo = (n) => new Date(Date.now() - n * 24 * 60 * 60 * 1000);
 const daysFromNow = (n) => new Date(Date.now() + n * 24 * 60 * 60 * 1000);
 
 async function seedDemoData() {
-  const existingAssets = await Asset.countDocuments();
-  if (existingAssets > 0) {
+  const demoMarker = await Asset.findOne({ hostname: 'srv-web-01' });
+  if (demoMarker) {
     return {
       alreadySeeded: true,
       counts: {
         users: await User.countDocuments(),
-        assets: existingAssets,
+        assets: await Asset.countDocuments(),
         vulnerabilities: await Vulnerability.countDocuments(),
         scans: await Scan.countDocuments(),
         notifications: await Notification.countDocuments(),
